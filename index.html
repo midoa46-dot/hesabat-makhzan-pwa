@@ -392,7 +392,7 @@ var KEY='hesabat-makhzan-v1';
 var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 var storageOk=true;
 var ui={tab:'stock',sup:null,par:null,pending:null,locked:false,pinBuf:'',all:false};
-var sheet=null,allTimer=null,DL=null,exitPrompt=false;
+var sheet=null,DL=null,exitPrompt=false;
 try{if(window.claude&&claude.use)claude.use('downloads').then(function(d){DL=d;if(ui.tab==='more'&&!sheet&&!ui.locked)render();}).catch(function(){});}catch(e){}
 
 /* ---------- البيانات ---------- */
@@ -1095,8 +1095,8 @@ function openRename(list,id,title){
 /* ---------- الأحداث ---------- */
 function toggleSec(sec){
   if(ui.all)return;
+  /* إظهار/إخفاء الرقم بالضغط فقط، بدون مؤقت للإخفاء التلقائي. */
   sec.classList.toggle('on');
-  if(sec.classList.contains('on'))setTimeout(function(){sec.classList.remove('on');},10000);
 }
 document.addEventListener('click',function(ev){
   var sec=ev.target.closest('.sec');
@@ -1112,8 +1112,8 @@ document.addEventListener('click',function(ev){
     case 'exit-now':exitPrompt=false;renderLayer();if(window.__exitApp)window.__exitApp();else toast('يمكنك إغلاق علامة التبويب الآن.');break;
     case 'exit-stay':exitPrompt=false;renderLayer();break;
     case 'eye':
-      ui.all=!ui.all;clearTimeout(allTimer);
-      if(ui.all)allTimer=setTimeout(function(){ui.all=false;if(!sheet&&!ui.locked)render();},60000);
+      /* تظل كل الأرصدة ظاهرة حتى الضغط على زر العين مرة أخرى. */
+      ui.all=!ui.all;
       render();break;
     case 'open-sup':ui.sup=id;render();window.scrollTo(0,0);break;
     case 'back-sup':ui.sup=null;render();break;
